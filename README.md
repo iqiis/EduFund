@@ -11,8 +11,3 @@ Aplikasi web lengkap **EduFund** untuk pengajuan bantuan biaya UKT/SPP, dana ris
 | **MAHASISWA** | Anindya Sukma Dwiyanda | `indy` | `103132400006` | `indy123` |
 | **MAHASISWA** | Calya Alesita Putri Irawan | `calya` | `103132400020` | `calya123` |
 | **MAHASISWA** | Abid Pratama | `abid` | `103132400025` | `abid123` |
-
-## Alur Penggunaan (Mulai dari 0 Pengajuan)
-1. Tabel `pengajuan_dana` dimulai dalam kondisi kosong (`0` pengajuan).
-2. Login sebagai salah satu mahasiswa (misal `balqis`, `isna`, `indy`, `calya`, atau `abid`), lalu klik **Ajukan Pendanaan Baru**.
-3. Logout dan login sebagai **Admin** (`admin` / `admin123`) untuk memverifikasi pengajuan masuk (**Setujui**, **Cairkan Dana**, atau **Tolak**).
