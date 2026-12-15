@@ -1,0 +1,149 @@
+:root {
+  --primary-red: #9f1239;
+  --primary-dark: #881337;
+  --primary-soft: #fff1f2;
+  --border-soft: #ffe4e6;
+  --surface-bg: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--surface-bg);
+  color: var(--text-main);
+  margin: 0;
+}
+
+.text-primary-custom {
+  color: var(--primary-red) !important;
+}
+
+.bg-primary-custom {
+  background-color: var(--primary-red) !important;
+}
+
+.bg-primary-soft {
+  background-color: var(--primary-soft) !important;
+}
+
+/* Panel Kiri Login EduFund */
+.brand-aside {
+  background: linear-gradient(155deg, #fff1f2 0%, #ffe4e6 50%, #fecdd3 100%);
+  border-right: 1px solid var(--border-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-aside::before {
+  content: "";
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(159, 18, 57, 0.09) 0%, transparent 70%);
+  top: -110px;
+  right: -110px;
+  pointer-events: none;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.04);
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.4rem;
+}
+
+.form-control, .form-select {
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.95rem;
+  border: 1.5px solid #e2e8f0;
+  font-size: 0.9375rem;
+  transition: all 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary-red);
+  box-shadow: 0 0 0 0.25rem rgba(159, 18, 57, 0.12);
+}
+
+.btn-primary-custom {
+  background-color: var(--primary-red);
+  border-color: var(--primary-red);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.7rem 1.25rem;
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.btn-primary-custom:hover,
+.btn-primary-custom:focus {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.badge-campus {
+  background-color: rgba(159, 18, 57, 0.1);
+  color: var(--primary-red);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+/* Dashboard Styling */
+.sidebar-nav {
+  width: 265px;
+  min-height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+}
+
+.nav-link-custom {
+  color: #475569;
+  font-weight: 500;
+  border-radius: 0.75rem;
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.15s ease;
+}
+
+.nav-link-custom:hover, .nav-link-custom.active {
+  background-color: var(--primary-soft);
+  color: var(--primary-red);
+  font-weight: 600;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
