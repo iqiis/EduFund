@@ -1,6 +1,7 @@
 package com.edufund.controller;
 
 import com.edufund.dao.UserDAO;
+import com.edufund.exception.ValidationException;
 import com.edufund.model.User;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -41,24 +42,10 @@ public class RegisterServlet extends HttpServlet {
         String password = request.getParameter("password");
         String confirmPassword = request.getParameter("confirmPassword");
 
-        if (namaLengkap == null || namaLengkap.trim().isEmpty() ||
-            nim == null || nim.trim().isEmpty() ||
-            username == null || username.trim().isEmpty() ||
-            email == null || email.trim().isEmpty() ||
-            password == null || password.trim().isEmpty()) {
-            request.setAttribute("errorMessage", "Seluruh kolom wajib diisi.");
-            request.getRequestDispatcher("/register.jsp").forward(request, response);
-            return;
-        }
-
-        if (!password.equals(confirmPassword)) {
-            request.setAttribute("errorMessage", "Konfirmasi kata sandi tidak cocok.");
-            request.getRequestDispatcher("/register.jsp").forward(request, response);
-            return;
-        }
-
-        if (password.length() < 6) {
-            request.setAttribute("errorMessage", "Kata sandi minimal 6 karakter.");
+        try {
+            validateRegistrationInput(namaLengkap, nim, username, email, password, confirmPassword);
+        } catch (ValidationException ex) {
+            request.setAttribute("errorMessage", ex.getMessage());
             request.getRequestDispatcher("/register.jsp").forward(request, response);
             return;
         }
@@ -76,29 +63,54 @@ public class RegisterServlet extends HttpServlet {
         int semester = 5;
         try {
             semester = Integer.parseInt(semesterStr);
-        } catch (NumberFormatException ignored) {}
+        } catch (NumberFormatException ignored) {
+        }
 
         User newUser = new User(
-            0,
-            cleanNim,
-            cleanUsername,
-            namaLengkap.trim(),
-            cleanEmail,
-            institusi,
-            (programStudi != null && !programStudi.trim().isEmpty()) ? programStudi.trim() : "S1 Sains Data",
-            semester,
-            15000000L,
-            "MAHASISWA"
-        );
+                0,
+                cleanNim,
+                cleanUsername,
+                namaLengkap.trim(),
+                cleanEmail,
+                institusi,
+                (programStudi != null && !programStudi.trim().isEmpty()) ? programStudi.trim() : "S1 Sains Data",
+                semester,
+                15000000L,
+                "MAHASISWA");
 
         boolean success = userDAO.registerUser(newUser, password);
         if (success) {
             HttpSession session = request.getSession(true);
-            session.setAttribute("registerSuccess", "Registrasi berhasil! Silakan masuk menggunakan username \"" + cleanUsername + "\".");
+            session.setAttribute("registerSuccess",
+                    "Registrasi berhasil! Silakan masuk menggunakan username \"" + cleanUsername + "\".");
             response.sendRedirect(request.getContextPath() + "/login");
         } else {
             request.setAttribute("errorMessage", "Terjadi kesalahan saat menyimpan data akun.");
             request.getRequestDispatcher("/register.jsp").forward(request, response);
+        }
+    }
+
+    private void validateRegistrationInput(
+            String namaLengkap,
+            String nim,
+            String username,
+            String email,
+            String password,
+            String confirmPassword) throws ValidationException {
+        if (namaLengkap == null || namaLengkap.trim().isEmpty() ||
+                nim == null || nim.trim().isEmpty() ||
+                username == null || username.trim().isEmpty() ||
+                email == null || email.trim().isEmpty() ||
+                password == null || password.trim().isEmpty()) {
+            throw new ValidationException("form", "Seluruh kolom wajib diisi.");
+        }
+
+        if (!password.equals(confirmPassword)) {
+            throw new ValidationException("confirmPassword", "Konfirmasi kata sandi tidak cocok.");
+        }
+
+        if (password.length() < 6) {
+            throw new ValidationException("password", "Kata sandi minimal 6 karakter.");
         }
     }
 }
