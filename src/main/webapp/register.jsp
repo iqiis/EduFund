@@ -97,17 +97,54 @@
 
             <div class="col-md-8">
               <label for="programStudi" class="form-label">Program Studi</label>
-              <input type="text" class="form-control" id="programStudi" name="programStudi" value="S1 Sains Data" required>
+              <select class="form-select" id="programStudi" name="programStudi" required>
+                <optgroup label="Fakultas Ilmu Terapan (FIT)">
+                  <option value="D3 Teknik Telekomunikasi">D3 Teknik Telekomunikasi (Baik Sekali)</option>
+                </optgroup>
+                <optgroup label="Fakultas Teknik Elektro (FTE)">
+                  <option value="S1 Teknik Telekomunikasi">S1 Teknik Telekomunikasi (Baik Sekali)</option>
+                  <option value="S1 Teknik Elektro">S1 Teknik Elektro (Baik)</option>
+                  <option value="S1 Teknik Biomedis">S1 Teknik Biomedis (Baik)</option>
+                </optgroup>
+                <optgroup label="Fakultas Rekayasa Industri (FRI)">
+                  <option value="S1 Teknologi Pangan">S1 Teknologi Pangan (Baik)</option>
+                  <option value="S1 Teknik Industri">S1 Teknik Industri (Baik)</option>
+                  <option value="S1 Sistem Informasi">S1 Sistem Informasi (Unggul)</option>
+                  <option value="S1 Digital Supply Chain">S1 Digital Supply Chain (Baik)</option>
+                </optgroup>
+                <optgroup label="Fakultas Informatika (FIF)">
+                  <option value="S1 Informatika">S1 Informatika (Unggul)</option>
+                  <option value="S1 Rekayasa Perangkat Lunak">S1 Rekayasa Perangkat Lunak (Unggul)</option>
+                  <option value="S1 Sains Data" selected>S1 Sains Data (Unggul)</option>
+                </optgroup>
+                <optgroup label="Fakultas Ekonomi dan Bisnis (FEB)">
+                  <option value="S1 Bisnis Digital">S1 Bisnis Digital (Baik)</option>
+                </optgroup>
+                <optgroup label="Fakultas Industri Kreatif (FIK)">
+                  <option value="S1 Desain Komunikasi Visual">S1 Desain Komunikasi Visual (Baik)</option>
+                  <option value="S1 Desain Produk">S1 Desain Produk (Baik)</option>
+                </optgroup>
+              </select>
             </div>
 
             <div class="col-md-4">
               <label for="semester" class="form-label">Semester</label>
-              <input type="number" class="form-control" id="semester" name="semester" min="1" max="14" value="5" required>
+              <select class="form-select" id="semester" name="semester" required>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5" selected>5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+              </select>
             </div>
 
             <div class="col-12">
               <label for="institusi" class="form-label">Institusi / Kampus</label>
               <input type="text" id="institusi" name="institusi" value="Telkom University Purwokerto" class="form-control" readonly onkeydown="return false;" onpaste="return false;" />
+            </div>
 
             <div class="col-md-6">
               <label for="password" class="form-label">Kata Sandi</label>
